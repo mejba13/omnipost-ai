@@ -1,0 +1,13 @@
+{
+  "extends": "@omnipost/config/tsconfig/base",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] },
+    // postgres-js is a CJS `export =` module; relax verbatim syntax for default import.
+    "verbatimModuleSyntax": false,
+    "types": ["node"]
+  },
+  "include": ["src", "eslint.config.js", "drizzle.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

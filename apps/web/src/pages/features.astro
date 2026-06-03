@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Pillars from "../components/Pillars.astro";
+import ApiMcp from "../components/ApiMcp.astro";
+import CtaSection from "../components/CtaSection.astro";
+---
+
+<Base title="OmniPost — Features">
+  <section class="mx-auto max-w-4xl px-6 pt-20 text-center">
+    <h1 class="font-display text-5xl font-bold text-[var(--color-fg)]">
+      One idea, <span class="text-brand-gradient">every channel</span>.
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl text-[var(--color-fg-secondary)]">
+      Generation, repurposing, visuals, scheduling, and publishing — plus a developer-grade API.
+    </p>
+  </section>
+  <Pillars />
+  <ApiMcp />
+  <CtaSection />
+</Base>

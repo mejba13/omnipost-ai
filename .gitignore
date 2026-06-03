@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+out/
+.astro/
+.turbo/
+storybook-static/
+*.tsbuildinfo
+
+# Test / coverage
+coverage/
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Python (services/ai)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Misc
+.vercel
+
+# Internal docs — keep README.md as the only published markdown
+/CLAUDE.md
+/OmniPost-PRD.md
+
+# Local scratch / debug artifacts
+/engr-mejba-ahmed.png
+/pillar-hover.png
+/pillars-elevated.png
+.playwright-mcp/

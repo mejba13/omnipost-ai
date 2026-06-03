@@ -1,0 +1,32 @@
+{
+  "name": "@omnipost/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "scripts": {
+    "build": "echo \"@omnipost/auth: consumed as source\"",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"@omnipost/auth: no tests yet\"",
+    "clean": "rm -rf .turbo node_modules"
+  },
+  "dependencies": {
+    "@omnipost/db": "workspace:*",
+    "better-auth": "^1.2.7"
+  },
+  "devDependencies": {
+    "@omnipost/config": "workspace:*",
+    "@types/node": "^22.10.6",
+    "@types/react": "^19.0.7",
+    "eslint": "^9.18.0",
+    "react": "^19.0.0",
+    "typescript": "^5.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@omnipost/config/tailwind/theme.css";
+
+@source "../**/*.{astro,tsx,ts}";
+
+/*
+ * OmniPost MARKETING atmosphere — warm "operator" brand (pink→orange on a
+ * magenta/purple glow), scoped to apps/web only. The shared design tokens
+ * (packages/config theme.css) and the app/admin dashboards stay on PRD §13
+ * blue→violet; these :root overrides + utility redefinitions repaint just the
+ * marketing surface.
+ */
+
+:root {
+  /* Warm brand overrides (win over §13 tokens via later cascade). */
+  --color-brand: #ff3d8b; /* hot pink — primary accent */
+  --color-brand-secondary: #c13cff; /* magenta-violet */
+  --color-ring: #ff3d8b;
+  --accent: #ff4d9d; /* label / eyebrow accent */
+  --shadow-glow: 0 0 32px rgba(255, 61, 139, 0.42);
+
+  --glow-pink: 236, 72, 153;
+  --glow-magenta: 192, 60, 255;
+  --glow-amber: 255, 138, 61;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #0a0712; /* deep purple-black */
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  /* Layered radial glows = the signature "signal radiating" stage. */
+  background-image:
+    radial-gradient(1100px 640px at 84% -8%, rgba(var(--glow-magenta), 0.24), transparent 60%),
+    radial-gradient(820px 520px at 8% 2%, rgba(var(--glow-pink), 0.16), transparent 55%),
+    radial-gradient(1200px 820px at 50% 122%, rgba(var(--glow-magenta), 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Warm gradients — repaint the brand utilities for marketing.
+   Unlayered rules beat Tailwind's layered @utility output, so these win. */
+.text-brand-gradient {
+  background-image: linear-gradient(100deg, #ff2d87 0%, #ff5e3a 52%, #ffb13c 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #ff3d8b 0%, #c13cff 100%);
+}
+
+/* ---- reusable marketing primitives ---- */
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-elevated) 70%, transparent);
+  padding: 0.3rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-secondary);
+}
+.eyebrow::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Bento card with a faint top sheen + hover lift. */
+@utility bento {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-elevated) 92%, white 4%),
+    var(--color-elevated)
+  );
+  overflow: hidden;
+  transition:
+    border-color var(--duration-standard) var(--ease-entrance),
+    transform var(--duration-standard) var(--ease-entrance);
+}
+.bento:hover {
+  border-color: color-mix(in srgb, var(--color-brand) 55%, var(--color-border));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Monospace section/category label. */
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Numbered corner index for bento cards. */
+@utility corner-index {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: rgba(var(--glow-violet), 0.35);
+  color: #fff;
+}

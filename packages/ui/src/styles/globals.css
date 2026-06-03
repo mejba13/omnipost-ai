@@ -1,0 +1,49 @@
+/*
+ * OmniPost global stylesheet. Apps import this once at the root.
+ * It pulls in Tailwind 4 and the shared design-token preset, then sets
+ * sensible base defaults for the midnight theme (PRD §13).
+ */
+@import "tailwindcss";
+@import "@omnipost/config/tailwind/theme.css";
+
+/* Pick up class names from the shared UI package in a monorepo. */
+@source "../../../**/src/**/*.{ts,tsx}";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  /* Visible focus state on every interactive control (PRD §13.8). */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,256 @@
+---
+import Logo from "./Logo.astro";
+import { SIGN_IN_URL, SIGN_UP_URL } from "../consts";
+
+const links = [
+  { href: "/features", label: "Features" },
+  { href: "/about", label: "About" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/blog", label: "Blog" },
+];
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => href !== "/#faq" && pathname === href;
+---
+
+<header id="site-header" class="site-header sticky top-0 z-50">
+  <nav
+    class="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center px-5 sm:px-6"
+    aria-label="Primary"
+  >
+    <a href="/" class="flex items-center gap-2.5 justify-self-start">
+      <Logo class="h-7 w-7" />
+      <span class="font-mono text-sm font-semibold tracking-[0.2em] text-[var(--color-fg)]"
+        >OMNIPOST</span
+      >
+    </a>
+
+    <div class="hidden items-center justify-center gap-1 md:flex">
+      {
+        links.map((l) => (
+          <a href={l.href} class="navlink" aria-current={isActive(l.href) ? "page" : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex items-center gap-2 justify-self-end sm:gap-3">
+      <a
+        href={SIGN_IN_URL}
+        class="hidden text-sm text-[var(--color-fg-secondary)] transition-colors hover:text-[var(--color-fg)] sm:block"
+      >
+        Log in
+      </a>
+      <a href={SIGN_UP_URL} class="cta-pill">
+        Start free week
+        <span class="cta-arrow">→</span>
+      </a>
+      <button
+        type="button"
+        id="menu-btn"
+        class="menu-btn md:hidden"
+        aria-label="Toggle menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg
+          class="open"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg
+        >
+        <svg
+          class="close"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg
+        >
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu md:hidden" data-open="false">
+    <div class="mobile-menu-inner mx-auto max-w-6xl px-5 pb-5 pt-1">
+      <div class="flex flex-col gap-1 border-t border-[var(--color-border)] pt-3">
+        {
+          links.map((l) => (
+            <a
+              href={l.href}
+              class="rounded-[var(--radius-md)] px-3 py-2.5 text-sm text-[var(--color-fg-secondary)] hover:bg-[var(--color-subtle)] hover:text-[var(--color-fg)]"
+            >
+              {l.label}
+            </a>
+          ))
+        }
+        <a
+          href={SIGN_IN_URL}
+          class="rounded-[var(--radius-md)] px-3 py-2.5 text-sm text-[var(--color-fg-secondary)] hover:bg-[var(--color-subtle)] hover:text-[var(--color-fg)]"
+        >
+          Log in
+        </a>
+        <a
+          href={SIGN_UP_URL}
+          class="mt-1 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-pill)] bg-brand-gradient px-3 py-2.5 text-sm font-medium text-white shadow-[0_0_24px_rgba(255,61,139,0.45)]"
+        >
+          Start free week
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    background: color-mix(in srgb, var(--color-base) 64%, transparent);
+    backdrop-filter: blur(16px) saturate(150%);
+    transition:
+      background 240ms ease,
+      box-shadow 240ms ease,
+      border-color 240ms ease;
+  }
+  .site-header.scrolled {
+    background: color-mix(in srgb, var(--color-base) 86%, transparent);
+    border-color: var(--color-border);
+    box-shadow: 0 10px 34px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .navlink {
+    position: relative;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+    color: var(--color-fg-secondary);
+    transition: color 160ms ease;
+  }
+  .navlink:hover,
+  .navlink:focus-visible,
+  .navlink[aria-current="page"] {
+    color: var(--color-fg);
+  }
+  .navlink::after {
+    content: "";
+    position: absolute;
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: 0.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, #ff3d8b, #c13cff);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .navlink:hover::after,
+  .navlink:focus-visible::after,
+  .navlink[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .cta-pill {
+    position: relative;
+    display: inline-flex;
+    height: 2.25rem;
+    align-items: center;
+    gap: 0.35rem;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background-image: linear-gradient(135deg, #ff3d8b 0%, #c13cff 100%);
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fff;
+    box-shadow: 0 0 24px rgba(255, 61, 139, 0.5);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta-pill:hover {
+    transform: scale(1.03);
+  }
+  .cta-arrow {
+    transition: transform 200ms ease;
+  }
+  .cta-pill:hover .cta-arrow {
+    transform: translateX(2px);
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    color: var(--color-fg-secondary);
+  }
+  .menu-btn .close {
+    display: none;
+  }
+  .menu-btn[aria-expanded="true"] .open {
+    display: none;
+  }
+  .menu-btn[aria-expanded="true"] .close {
+    display: block;
+  }
+
+  /* smooth height reveal without fixed pixel values */
+  .mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    background: color-mix(in srgb, var(--color-base) 92%, transparent);
+    transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mobile-menu-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .mobile-menu[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  /* Scoped styles are unlayered and beat Tailwind's `md:hidden`, so enforce
+     the desktop hide here. */
+  @media (min-width: 768px) {
+    .menu-btn,
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .navlink::after,
+    .cta-pill,
+    .cta-arrow,
+    .mobile-menu {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header");
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  function setOpen(open: boolean) {
+    btn?.setAttribute("aria-expanded", String(open));
+    menu?.setAttribute("data-open", String(open));
+  }
+
+  btn?.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+  const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>

@@ -1,0 +1,39 @@
+{
+  "name": "omnipost-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OmniPost — AI-native content automation. Write once, publish everywhere.",
+  "author": "Engr. Mejba Ahmed <mejba.13@gmail.com> (https://mejba.me)",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,astro}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css,astro}\"",
+    "db:generate": "pnpm --filter @omnipost/db db:generate",
+    "db:migrate": "pnpm --filter @omnipost/db db:migrate",
+    "db:seed": "pnpm --filter @omnipost/db db:seed",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@omnipost/config": "workspace:*",
+    "prettier": "^3.4.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "ioredis": "5.10.1"
+    }
+  }
+}

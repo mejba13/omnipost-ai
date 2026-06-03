@@ -1,0 +1,109 @@
+---
+import Reveal from "./Reveal.tsx";
+
+const testimonials = [
+  {
+    quote:
+      "Once I wired OmniPost into my n8n workflow, everything changed. Idea → draft → optimized post → live, without friction. I went from zero consistency to a repeatable content engine.",
+    name: "Daniel",
+    role: "Founder, TheBag.KE · Nairobi",
+    img: 13,
+  },
+  {
+    quote:
+      "In seconds it turns a single piece of text, video, or article into perfectly tailored posts for each platform. What used to take me 6–8 hours now takes under 15 minutes.",
+    name: "Mariann",
+    role: "Entrepreneur · Italy",
+    img: 45,
+  },
+  {
+    quote:
+      "I didn't realize how much pressure I'd put on myself until I stopped dreading content. Coming up with ideas isn't draining anymore — I enjoy the process I once loved.",
+    name: "Mateo Serrano",
+    role: "Content Creator · Florence",
+    img: 33,
+  },
+  {
+    quote:
+      "I manage clients' accounts in a fraction of the time and cut costs by relying less on freelancers. The consistency alone won me two new clients.",
+    name: "Xavier Kaffa",
+    role: "Agency Owner · France",
+    img: 51,
+  },
+  {
+    quote:
+      "For one simple price I publish natively to nine platforms from a single entry point — and the API always works. The n8n nodes are first-class.",
+    name: "Ivan Yosifov",
+    role: "Founder · Bulgaria",
+    img: 60,
+  },
+  {
+    quote:
+      "I was switching from a tool 5× the price. Same functionality, fraction of the cost. I'm in the automation business, so the reliable hooks are what matter to me.",
+    name: "Mihai M.",
+    role: "Founder · Romania",
+    img: 12,
+  },
+  {
+    quote:
+      "Before: manual posting, lots of time lost, inconsistent results. After: automated publishing, +38% views in two weeks, easy to scale. Set it and forget it.",
+    name: "Roman",
+    role: "Trophy Skin · Estonia",
+    img: 8,
+  },
+  {
+    quote:
+      "I post to 12 platforms across two brands. Every previous tool was costly and convoluted. OmniPost keeps it as simple as possible — connecting accounts was effortless.",
+    name: "Nick",
+    role: "CEO · Detroit",
+    img: 15,
+  },
+  {
+    quote:
+      "I'm building an AI startup and needed an API at a good price that's easy to integrate. Nothing came close. OmniPost is robust, fast, and built for purpose.",
+    name: "Charles",
+    role: "WorkerBull Limited · UK",
+    img: 68,
+  },
+];
+---
+
+<section class="mx-auto max-w-6xl px-6 py-24">
+  <Reveal client:visible>
+    <div class="mb-14 flex flex-col items-center gap-4 text-center">
+      <span class="eyebrow">What people say</span>
+      <h2 class="font-display text-4xl font-bold leading-tight sm:text-6xl">
+        <span class="text-[var(--color-fg)]">10,000+ operators,</span><br />
+        <span class="text-[var(--color-fg)]">all </span><span class="text-brand-gradient"
+          >shipping more</span
+        ><span class="text-[var(--color-fg)]">.</span>
+      </h2>
+    </div>
+  </Reveal>
+
+  <div class="columns-1 gap-5 md:columns-2 lg:columns-3 [&>*]:mb-5">
+    {
+      testimonials.map((t) => (
+        <figure class="bento break-inside-avoid p-6">
+          <blockquote class="text-sm leading-relaxed text-[var(--color-fg-secondary)]">
+            “{t.quote}”
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <img
+              src={`https://i.pravatar.cc/64?img=${t.img}`}
+              alt=""
+              width="36"
+              height="36"
+              loading="lazy"
+              class="size-9 rounded-full object-cover"
+            />
+            <div>
+              <p class="text-sm font-medium text-[var(--color-fg)]">{t.name}</p>
+              <p class="text-xs text-[var(--color-fg-muted)]">{t.role}</p>
+            </div>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

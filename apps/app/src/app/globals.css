@@ -1,0 +1,5 @@
+@import "@omnipost/ui/styles.css";
+
+/* Surface the workspace UI package + this app's source to Tailwind's scanner. */
+@source "../../../../packages/ui/src/**/*.{ts,tsx}";
+@source "./**/*.{ts,tsx}";

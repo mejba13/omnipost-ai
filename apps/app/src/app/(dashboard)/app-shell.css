@@ -1,0 +1,133 @@
+/*
+ * Customer dashboard shell — warm OmniPost brand (pink→orange), aligned with
+ * the marketing site + auth pages. Scoped under `.app-shell` so the shared
+ * design tokens and the admin app keep PRD §13 blue→violet untouched.
+ */
+
+.app-shell {
+  --color-brand: #ff3d8b;
+  --color-brand-secondary: #c13cff;
+  --color-ring: #ff3d8b;
+  --accent: #ff4d9d;
+  --shadow-glow: 0 0 28px rgba(255, 61, 139, 0.35);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* faint brand glow anchored to the top — atmosphere without noise */
+  background:
+    radial-gradient(900px 360px at 88% -120px, rgba(192, 60, 255, 0.12), transparent 60%),
+    radial-gradient(700px 320px at 0% -140px, rgba(255, 45, 135, 0.1), transparent 58%),
+    var(--color-base);
+}
+
+.app-shell .text-brand-gradient {
+  background-image: linear-gradient(100deg, #ff2d87 0%, #ff5e3a 52%, #ffb13c 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.app-shell .bg-brand-gradient {
+  background-image: linear-gradient(135deg, #ff3d8b 0%, #c13cff 100%);
+}
+
+/* sticky glass header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+  background: color-mix(in srgb, var(--color-base) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* nav link */
+.app-nav-link {
+  position: relative;
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-secondary);
+  transition:
+    color 150ms ease,
+    background 150ms ease;
+}
+.app-nav-link:hover {
+  color: var(--color-fg);
+  background: color-mix(in srgb, var(--color-subtle) 70%, transparent);
+}
+.app-nav-link[aria-current="page"] {
+  color: var(--color-fg);
+  background: var(--color-subtle);
+}
+.app-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  background-image: linear-gradient(90deg, #ff3d8b, #c13cff);
+}
+
+/* credits pill */
+.app-credits {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-elevated);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-fg-secondary);
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+.app-credits:hover {
+  border-color: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
+  transform: translateY(-1px);
+}
+
+/* avatar trigger */
+.app-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-image: linear-gradient(135deg, #ff3d8b 0%, #c13cff 100%);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow: hidden;
+  transition: box-shadow 150ms ease;
+}
+.app-avatar:hover {
+  box-shadow: 0 0 0 4px rgba(255, 61, 139, 0.18);
+}
+
+/* dropdown / mobile menu animation */
+@keyframes app-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.app-pop {
+  animation: app-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-pop {
+    animation: none;
+  }
+}

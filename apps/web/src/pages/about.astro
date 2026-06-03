@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaSection from "../components/CtaSection.astro";
+---
+
+<Base title="OmniPost — About">
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <h1 class="font-display text-5xl font-bold text-[var(--color-fg)]">
+      The distribution layer for the AI-agent era.
+    </h1>
+    <div class="mt-8 flex flex-col gap-4 text-lg text-[var(--color-fg-secondary)]">
+      <p>
+        Solopreneurs and small teams have to be everywhere to grow — but the workflow is fragmented
+        and expensive. OmniPost consolidates the tools you'd normally duct-tape together into one
+        platform.
+      </p>
+      <p>
+        The hard, defensible work is publishing reliability: multi-platform OAuth, token refresh,
+        rate limits, media specs, retries. We build that as a durable, queue-based engine and put a
+        first-class API and MCP server in front of it — so a human dashboard and an external agent
+        can drive the same system.
+      </p>
+      <p>
+        OmniPost is built by <a
+          href="https://mejba.me"
+          class="text-[var(--color-brand)] hover:underline">Engr. Mejba Ahmed</a
+        >
+        — software engineer, AI developer, and cloud DevOps engineer.
+      </p>
+    </div>
+  </section>
+  <CtaSection />
+</Base>

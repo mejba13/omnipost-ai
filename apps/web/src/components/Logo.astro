@@ -1,0 +1,36 @@
+---
+/**
+ * OmniPost "Orbit" mark (PRD §13.1, redesigned).
+ * An O (Omni) ring with a central origin node broadcasting along signal lines
+ * to channel nodes on the ring — "one topic, published everywhere."
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = "h-7 w-7" } = Astro.props;
+const id = "op-mark";
+---
+
+<svg class={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id={id} x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff3d8b"></stop>
+      <stop offset="0.55" stop-color="#ff5e3a"></stop>
+      <stop offset="1" stop-color="#c13cff"></stop>
+    </linearGradient>
+  </defs>
+  <!-- broadcast signals from the origin -->
+  <g stroke={`url(#${id})`} stroke-width="1.3" opacity="0.4">
+    <line x1="16" y1="16" x2="16" y2="5"></line>
+    <line x1="16" y1="16" x2="6.5" y2="21.5"></line>
+    <line x1="16" y1="16" x2="25.5" y2="21.5"></line>
+  </g>
+  <!-- the O / orbit -->
+  <circle cx="16" cy="16" r="11" stroke={`url(#${id})`} stroke-width="2.4"></circle>
+  <!-- channel nodes on the orbit -->
+  <circle cx="16" cy="5" r="2.5" fill={`url(#${id})`}></circle>
+  <circle cx="6.5" cy="21.5" r="2.5" fill={`url(#${id})`}></circle>
+  <circle cx="25.5" cy="21.5" r="2.5" fill={`url(#${id})`}></circle>
+  <!-- origin node -->
+  <circle cx="16" cy="16" r="3.5" fill={`url(#${id})`}></circle>
+</svg>

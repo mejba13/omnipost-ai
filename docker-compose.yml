@@ -1,0 +1,159 @@
+# Full OmniPost stack (PRD §10.6). Turnkey demo:
+#
+#   docker compose up --build        # build + start everything (migrate + seed run once)
+#   open http://localhost:3000       # customer dashboard
+#   open http://localhost:3001       # admin (sign in as admin@omnipost.io)
+#   open http://localhost:3002       # marketing site
+#   open http://localhost:8080/docs  # public API (Swagger)
+#
+# Demo secrets below are safe defaults so it runs with zero config. Override any
+# value by exporting it (or putting it in a root `.env`) before `up`.
+name: omnipost
+
+x-app-env: &app-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://omnipost:omnipost@postgres:5432/omnipost
+  REDIS_URL: redis://redis:6379
+  AI_SERVICE_URL: http://ai:8000
+  TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY:-YQnjZm5YWM8tsf/lCZuxs8lNDv517FUHA54GBkFbeXE=}
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-0bbdcd4d90492713f2c3a33ae2b9a2a3b2a08b45724ec1aa5a47bc065452ef6a}
+  PUBLISHER_PROVIDER: ${PUBLISHER_PROVIDER:-stub}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: omnipost
+      POSTGRES_PASSWORD: omnipost
+      POSTGRES_DB: omnipost
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omnipost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ai:
+    build:
+      context: ./services/ai
+    environment:
+      DATABASE_URL: postgres://omnipost:omnipost@postgres:5432/omnipost
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # One-shot: apply migrations, then seed demo data. Exits when done.
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment: *app-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  public-api:
+    build:
+      context: .
+      target: public-api
+    environment:
+      <<: *app-env
+      PUBLIC_API_PORT: "8080"
+    ports:
+      - "${PUBLIC_API_HOST_PORT:-8080}:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  publisher:
+    build:
+      context: .
+      target: publisher
+    environment: *app-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      target: app
+    environment:
+      <<: *app-env
+      BETTER_AUTH_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: .
+      target: admin
+    environment:
+      <<: *app-env
+      BETTER_AUTH_URL: http://localhost:3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        # Point the marketing auth CTAs at the local dashboard origin.
+        PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:3000}
+    ports:
+      - "3002:80"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:

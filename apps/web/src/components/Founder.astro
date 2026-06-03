@@ -1,0 +1,79 @@
+---
+import CtaButton from "./CtaButton.tsx";
+import Reveal from "./Reveal.tsx";
+import { SIGN_UP_URL } from "../consts";
+
+const badges = ["B.Sc. Computer Science", "AI Developer", "Cloud DevOps Engineer"];
+---
+
+<section class="mx-auto max-w-6xl px-6 py-24">
+  <div class="grid items-center gap-12 lg:grid-cols-2">
+    <Reveal client:visible>
+      <figure class="relative mx-auto w-full max-w-md">
+        <div
+          class="absolute -inset-6 -z-10 rounded-[28px] opacity-60 blur-3xl"
+          style="background: radial-gradient(closest-side, rgba(255,61,139,0.32), transparent 70%);"
+          aria-hidden="true"
+        >
+        </div>
+        <img
+          src="/founder-mejba.png"
+          alt="Engr. Mejba Ahmed — founder of OmniPost"
+          width="380"
+          height="420"
+          loading="lazy"
+          class="w-full rounded-[var(--radius-lg)] border border-[var(--color-border)]"
+        />
+        <figcaption
+          class="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-fg-muted)]"
+        >
+          Engr. Mejba Ahmed · Founder
+        </figcaption>
+      </figure>
+    </Reveal>
+
+    <Reveal client:visible delay={0.1}>
+      <div class="flex flex-col gap-6">
+        <span class="eyebrow w-fit">Built by an operator</span>
+
+        <div class="flex flex-wrap gap-2">
+          {
+            badges.map((b) => (
+              <span class="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-elevated)] px-3 py-1.5 text-xs text-[var(--color-fg-secondary)]">
+                <span class="text-[var(--color-warning)]">🏆</span>
+                {b}
+              </span>
+            ))
+          }
+        </div>
+
+        <h2
+          class="font-display text-4xl font-bold leading-tight text-[var(--color-fg)] sm:text-5xl"
+        >
+          I built OmniPost because I needed it.
+        </h2>
+
+        <div class="flex flex-col gap-4 text-[var(--color-fg-secondary)]">
+          <p>I started where you are — overwhelmed but determined, drowning in six browser tabs.</p>
+          <p>
+            So I built the system I wished existed: one topic in, a week of platform-native posts
+            out, scheduled and published automatically. <span class="text-[var(--color-fg)]"
+              >No team. No VAs. No editors. No duct-tape.</span
+            >
+          </p>
+          <p>
+            OmniPost is that system, productized — and made <span class="text-[var(--color-fg)]"
+              >agent-first</span
+            >, so your AI can run distribution while you build the business.
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <CtaButton href={SIGN_UP_URL} client:visible
+            >Start free week →</CtaButton
+          >
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>

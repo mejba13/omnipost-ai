@@ -1,0 +1,438 @@
+---
+import Reveal from "./Reveal.tsx";
+---
+
+<section id="pillars" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+  <Reveal client:visible>
+    <div class="mb-14 flex flex-col items-center gap-4 text-center">
+      <span class="eyebrow">Everything in one place</span>
+      <h2 class="font-display text-4xl font-bold sm:text-6xl">
+        <span class="text-[var(--color-fg)]">Eight tools.</span>
+        <span class="text-brand-gradient">One</span>
+        <span class="text-[var(--color-fg)]">platform.</span>
+      </h2>
+      <p class="max-w-2xl text-[var(--color-fg-secondary)]">
+        Stop duct-taping six subscriptions together. OmniPost is the full creator stack — built
+        agent-first, so a human or an AI agent can drive it.
+      </p>
+    </div>
+  </Reveal>
+
+  <div class="grid gap-5 lg:grid-cols-3">
+    <!-- 01 Viral Templates -->
+    <Reveal client:visible>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">01</span>
+        <div class="mb-6 flex h-36 items-end gap-1.5">
+          {
+            Array.from({ length: 7 }).map((_, i) => (
+              <div class="flex h-full flex-1 flex-col justify-end rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-base)] p-1.5">
+                <span
+                  class="block h-1.5 rounded"
+                  style={`background:${i % 2 ? "var(--color-brand-secondary)" : "var(--color-brand)"};width:${50 + ((i * 13) % 45)}%`}
+                />
+              </div>
+            ))
+          }
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16 9 5 9-5"></path></svg>
+          </span>
+          <p class="kicker">Viral Templates</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          Topic in. 7 finished posts out.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          Drop a topic, pick a template, get a full week of posts written for each platform's
+          algorithm — ready to schedule.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 02 AI Writer -->
+    <Reveal client:visible delay={0.05}>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">02</span>
+        <div class="pillar-visual mb-6 flex h-36 flex-col justify-center gap-2 p-4">
+          <span class="block h-2 w-1/3 rounded bg-brand-gradient"></span>
+          <span class="block h-2 w-full rounded bg-[var(--color-border)]"></span>
+          <span class="block h-2 w-5/6 rounded bg-[var(--color-border)]"></span>
+          <span class="block h-2 w-2/3 rounded bg-[var(--color-border)]"></span>
+          <span class="block h-2 w-1/4 rounded bg-[var(--color-brand)]"></span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+          </span>
+          <p class="kicker">Genius AI Writer</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          Tuned on what actually goes viral.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          Not generic LLM slop. A per-user voice profile + RAG over a curated high-performing-post
+          corpus, so your voice scales.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 03 Repurpose -->
+    <Reveal client:visible delay={0.1}>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">03</span>
+        <div class="pillar-visual mb-6 flex h-36 items-center justify-between p-4">
+          <span
+            class="rounded-[var(--radius-sm)] bg-brand-gradient px-2.5 py-1 font-mono text-[10px] text-white"
+            >SOURCE</span
+          >
+          <svg class="mx-2 h-16 flex-1" viewBox="0 0 80 60" fill="none" aria-hidden="true">
+            <path
+              d="M2 30 H30 M30 30 C50 30 55 12 78 12 M30 30 C50 30 55 30 78 30 M30 30 C50 30 55 48 78 48"
+              stroke="var(--color-brand-secondary)"
+              stroke-width="1.5"
+              stroke-dasharray="3 3"
+              opacity="0.7"></path>
+          </svg>
+          <div class="flex flex-col gap-1.5">
+            {
+              ["X", "IG", "LI"].map((p) => (
+                <span class="rounded border border-[var(--color-border)] px-2 py-0.5 text-center font-mono text-[10px] text-[var(--color-fg-secondary)]">
+                  {p}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path></svg>
+          </span>
+          <p class="kicker">Repurpose</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          One idea, every channel.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          TikTok → tweet. Podcast → blog. YouTube → carousel. Pull insights from any source,
+          reformat for any platform.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 04 Visual Engine -->
+    <Reveal client:visible delay={0.05}>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">04</span>
+        <div class="pillar-visual mb-6 flex h-36 items-center justify-center gap-3 p-4">
+          <div
+            class="flex size-16 items-center justify-center rounded-[var(--radius-md)] ring-1 ring-[var(--color-border)]"
+          >
+            <svg class="size-6 text-[var(--color-brand)]" viewBox="0 0 24 24" fill="currentColor"
+              ><path d="M8 5v14l11-7z"></path></svg
+            >
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="h-9 w-12 rounded-[var(--radius-sm)] bg-[var(--color-subtle)]"></span>
+            <span class="h-2 w-10 rounded bg-[var(--color-border)]"></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+          </span>
+          <p class="kicker">Visual Engine</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          Carousels &amp; faceless video.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          Proven layouts, brand-kit-aware templates, infographics, and faceless AI video that turn
+          lurkers into followers.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 05 Cross-Posting -->
+    <Reveal client:visible delay={0.1}>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">05</span>
+        <div
+          class="pillar-visual mb-6 flex h-36 flex-wrap content-center items-center justify-center gap-2 p-4"
+        >
+          {
+            ["X", "IN", "IG", "TT", "YT", "TH", "FB", "RD", "BS"].map((p) => (
+              <span class="rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-subtle)] px-2.5 py-1 font-mono text-[10px] text-[var(--color-fg-secondary)]">
+                {p}
+              </span>
+            ))
+          }
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+          </span>
+          <p class="kicker">Cross-Posting</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          Post everywhere. For free.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          Native publishing to 9+ platforms with per-platform preview and format validation. No
+          per-post fees, no scheduler tax.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 06 AI Coach -->
+    <Reveal client:visible delay={0.15}>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">06</span>
+        <div class="pillar-visual mb-6 flex h-36 flex-col justify-center gap-2 p-4">
+          <div
+            class="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-elevated)] p-2.5 text-xs text-[var(--color-fg-secondary)]"
+          >
+            Hook is too soft.
+            <span class="mt-1 block text-[var(--color-brand)]">Try: “I made $1M with…”</span>
+          </div>
+          <div
+            class="w-fit rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-elevated)] px-2.5 py-1 text-xs text-[var(--color-fg-secondary)]"
+          >
+            Cut frame 3.
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle></svg>
+          </span>
+          <p class="kicker">AI Coach</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          Reads your content like a hit-maker.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          Drop a Reel or post and get an instant scorecard — what to cut, what to amplify, and hook
+          rewrites that land.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 07 Calendar -->
+    <Reveal client:visible delay={0.05}>
+      <article class="pillar bento flex h-full flex-col p-6">
+        <span class="corner-index">07</span>
+        <div class="pillar-visual mb-6 flex h-36 flex-col justify-center p-4">
+          <div
+            class="mb-2 grid grid-cols-7 gap-1 text-center font-mono text-[9px] text-[var(--color-fg-muted)]"
+          >
+            {["M", "T", "W", "T", "F", "S", "S"].map((d) => <span>{d}</span>)}
+          </div>
+          <div class="grid grid-cols-7 gap-1">
+            {
+              Array.from({ length: 7 }).map((_, i) => (
+                <span
+                  class="h-7 rounded-[4px] border border-[var(--color-border)]"
+                  style={
+                    i === 1
+                      ? "background:var(--color-brand)"
+                      : i === 2
+                        ? "background:var(--color-brand-secondary)"
+                        : i === 4
+                          ? "background:var(--color-warning)"
+                          : "background:var(--color-subtle)"
+                  }
+                />
+              ))
+            }
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="pillar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M8 2v4M16 2v4M3 10h18"></path></svg>
+          </span>
+          <p class="kicker">Calendar</p>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+          Consistency on autopilot.
+        </h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+          Drag-and-drop weekly scheduling that respects your timezone — with next-best-slot
+          suggestions from your analytics.
+        </p>
+      </article>
+    </Reveal>
+
+    <!-- 08 API & MCP (wide) -->
+    <Reveal client:visible delay={0.1}>
+      <article
+        class="pillar bento flex h-full flex-col p-6 lg:col-span-2 lg:flex-row lg:items-center lg:gap-8"
+      >
+        <span class="corner-index">08</span>
+        <div class="mb-6 w-full lg:mb-0 lg:w-1/2">
+          <pre
+            class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-base)] p-4 font-mono text-[11px] leading-relaxed text-[var(--color-fg-secondary)]"><code>POST /v2/posts <span class="text-[var(--color-success)]">200</span>
+&#123; "post": &#123; "accountId": "98432",
+    "content": &#123; "text": "Ship faster." &#125; &#125;,
+  "scheduledTime": "2026-07-12T15:00Z" &#125;</code></pre>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {
+              ["publish_post", "schedule_post", "list_accounts", "generate_visual"].map((t) => (
+                <span class="rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-subtle)] px-2.5 py-1 font-mono text-[10px] text-[var(--color-fg-secondary)]">
+                  {t}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <div class="flex items-center gap-2.5">
+            <span class="pillar-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"></path><path d="m16 6 6 6-6 6"></path></svg>
+            </span>
+            <p class="kicker">API &amp; MCP</p>
+          </div>
+          <h3 class="mt-3 font-display text-xl font-semibold text-[var(--color-fg)]">
+            Build the agent. We'll handle distribution.
+          </h3>
+          <p class="mt-2 text-sm text-[var(--color-fg-secondary)]">
+            A first-class REST API and an MCP server for Claude, Claude Code, Cursor, n8n, and Make.
+            One <code class="text-[var(--color-brand)]">omnipost-api-key</code> header.
+          </p>
+        </div>
+      </article>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  /* Elevated pillar card — layers the shared .bento with depth, a gradient
+     hover border, a soft brand glow, and a refined inner visual frame.
+     Scoped so testimonials / FAQ / pricing (which also use .bento) stay calm. */
+  .pillar {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(440px 220px at 100% -12%, rgba(255, 61, 139, 0.08), transparent 60%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-elevated) 92%, white 4%),
+        var(--color-elevated)
+      );
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.42s ease;
+  }
+
+  /* hairline sheen along the top edge */
+  .pillar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  }
+
+  /* gradient ring — masked so only the 1px border shows; revealed on hover */
+  .pillar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 61, 139, 0.85),
+      rgba(192, 60, 255, 0.55) 55%,
+      transparent 90%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  /* refined inner frame for the demo visuals */
+  .pillar-visual {
+    position: relative;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        color-mix(in srgb, var(--color-elevated) 55%, transparent),
+        transparent 72%
+      ),
+      var(--color-base);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: border-color 0.3s ease;
+  }
+
+  /* meaningful category icon chip */
+  .pillar-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 28%, var(--color-border));
+    background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+    color: var(--color-brand);
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+  }
+  .pillar-ico svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pillar .corner-index {
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .pillar:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px -28px rgba(255, 61, 139, 0.4);
+    }
+    .pillar:hover::after {
+      opacity: 1;
+    }
+    .pillar:hover .pillar-visual {
+      border-color: color-mix(in srgb, var(--color-brand) 32%, var(--color-border));
+    }
+    .pillar:hover .pillar-ico {
+      border-color: color-mix(in srgb, var(--color-brand) 60%, var(--color-border));
+      background: color-mix(in srgb, var(--color-brand) 20%, transparent);
+      box-shadow: 0 0 18px -4px rgba(255, 61, 139, 0.55);
+      transform: translateY(-1px);
+    }
+    .pillar:hover .corner-index {
+      color: var(--color-brand);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pillar,
+    .pillar::after,
+    .pillar-ico,
+    .pillar-visual,
+    .pillar .corner-index {
+      transition: none;
+    }
+    .pillar:hover {
+      transform: none;
+    }
+  }
+</style>

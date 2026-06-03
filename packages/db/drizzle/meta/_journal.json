@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1780414209053,
+      "tag": "0000_productive_plazm",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780419313337,
+      "tag": "0001_lying_fat_cobra",
+      "breakpoints": true
+    }
+  ]
+}

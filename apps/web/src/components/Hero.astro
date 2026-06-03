@@ -1,0 +1,67 @@
+---
+import CtaButton from "./CtaButton.tsx";
+import Reveal from "./Reveal.tsx";
+import AgentMockup from "./AgentMockup.astro";
+import { SIGN_UP_URL } from "../consts";
+
+const avatars = [11, 32, 45, 5];
+---
+
+<section class="relative mx-auto max-w-6xl px-6 pb-20 pt-16 md:pt-24">
+  <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+    <Reveal client:visible>
+      <div class="flex flex-col gap-6">
+        <span class="eyebrow w-fit">Trusted by 10,000+ operators</span>
+
+        <h1
+          class="font-display text-[2.8rem] font-bold leading-[1.02] sm:text-6xl lg:text-[4.2rem]"
+        >
+          <span class="text-[var(--color-fg)]">A week of content.</span><br />
+          <span class="text-brand-gradient">In 60 seconds.</span>
+        </h1>
+
+        <p class="max-w-xl text-lg leading-relaxed text-[var(--color-fg-secondary)]">
+          Drop a topic. Pick a proven template. Walk away with finished posts — written for each
+          platform's algorithm and scheduled to all channels.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <CtaButton href={SIGN_UP_URL} client:load>Start free week →</CtaButton>
+          <a
+            href="#pillars"
+            class="inline-flex h-12 items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-elevated)]/60 px-6 text-sm font-medium text-[var(--color-fg)] transition-colors hover:bg-[var(--color-subtle)]"
+          >
+            See how it works
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3 pt-3">
+          <div class="flex -space-x-2.5">
+            {
+              avatars.map((n) => (
+                <img
+                  src={`https://i.pravatar.cc/64?img=${n}`}
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  class="size-8 rounded-full border-2 border-[var(--color-base)] object-cover"
+                />
+              ))
+            }
+          </div>
+          <div class="text-sm">
+            <p class="text-[var(--color-fg)]">
+              <span class="text-[var(--color-warning)]">★</span> Rated 4.9/5 · loved by operators
+            </p>
+            <p class="text-[var(--color-fg-muted)]">10,000+ shipping content faster</p>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+
+    <Reveal client:visible delay={0.12}>
+      <AgentMockup />
+    </Reveal>
+  </div>
+</section>

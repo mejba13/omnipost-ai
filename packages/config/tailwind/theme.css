@@ -1,0 +1,80 @@
+/*
+ * OmniPost shared Tailwind 4 design-token preset (PRD §13).
+ * Apps import this AFTER `@import "tailwindcss";`:
+ *
+ *   @import "tailwindcss";
+ *   @import "@omnipost/config/tailwind/theme.css";
+ *
+ * All hex values are the exact tokens from PRD §13.2 — do not invent new ones.
+ * Contrast pairings target WCAG 2.1 AA (≥ 4.5:1 body, ≥ 3:1 large text).
+ */
+
+@theme {
+  /* ---- Color: surfaces (midnight base) ---- */
+  --color-base: #0a0e1a; /* page background */
+  --color-elevated: #121829; /* cards, panels */
+  --color-subtle: #1b2238; /* inputs, hover states */
+
+  /* ---- Color: brand (electric blue → violet) ---- */
+  --color-brand: #3b82f6; /* primary actions */
+  --color-brand-secondary: #8b5cf6; /* accents */
+
+  /* ---- Color: text ---- */
+  --color-fg: #f8fafc; /* headings, primary text */
+  --color-fg-secondary: #94a3b8; /* body, captions */
+  --color-fg-muted: #64748b; /* hints, disabled */
+
+  /* ---- Color: semantic status ---- */
+  --color-success: #22c55e; /* published / healthy */
+  --color-warning: #f59e0b; /* pending / attention */
+  --color-danger: #ef4444; /* failed / destructive */
+
+  /* ---- Color: structure ---- */
+  --color-border: #243049; /* dividers, card borders */
+  --color-ring: #3b82f6; /* focus ring = brand-primary */
+
+  /* ---- Typography ---- */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---- Radius (PRD §13.4) ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation / glow (PRD §13.4) ---- */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 32px rgba(59, 130, 246, 0.35);
+
+  /* ---- Motion (PRD §13.6) ---- */
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 120ms;
+  --duration-standard: 240ms;
+  --duration-hero: 480ms;
+}
+
+/* Brand gradient utility (PRD §13.2) — used on CTAs, hero, highlights. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Respect reduced-motion globally (PRD §13.6 / §13.8). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

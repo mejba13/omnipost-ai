@@ -1,0 +1,39 @@
+{
+  "name": "@omnipost/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./prettier": "./prettier/index.js",
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/next": "./eslint/next.js",
+    "./eslint/react": "./eslint/react.js",
+    "./tsconfig/base": "./tsconfig/base.json",
+    "./tsconfig/nextjs": "./tsconfig/nextjs.json",
+    "./tsconfig/react-library": "./tsconfig/react-library.json",
+    "./tailwind/theme.css": "./tailwind/theme.css"
+  },
+  "files": [
+    "eslint",
+    "prettier",
+    "tsconfig",
+    "tailwind"
+  ],
+  "scripts": {
+    "lint": "echo \"@omnipost/config: no lint\"",
+    "typecheck": "echo \"@omnipost/config: no typecheck\"",
+    "test": "echo \"@omnipost/config: no tests\"",
+    "clean": "echo \"@omnipost/config: nothing to clean\""
+  },
+  "dependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "typescript-eslint": "^8.20.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2"
+  }
+}

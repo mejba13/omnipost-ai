@@ -1,0 +1,61 @@
+---
+import Reveal from "./Reveal.tsx";
+
+const code = `POST /v2/posts
+{
+  "post": {
+    "accountId": "98432",
+    "content": {
+      "text": "Ship faster. Post everywhere.",
+      "mediaUrls": ["https://..."]
+    }
+  },
+  "scheduledTime": "2026-07-12T15:00:00Z"
+}`;
+
+const tools = [
+  "publish_post",
+  "schedule_post",
+  "list_accounts",
+  "generate_visual",
+  "scrape_source",
+  "manage_calendar",
+];
+---
+
+<section class="border-y border-[var(--color-border)] bg-[var(--color-elevated)]">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 lg:grid-cols-2">
+    <div class="flex flex-col gap-5">
+      <span class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-fg-muted)]">
+        API &amp; MCP
+      </span>
+      <h2 class="font-display text-4xl font-bold text-[var(--color-fg)]">
+        Build the agent. We'll handle distribution.
+      </h2>
+      <p class="text-[var(--color-fg-secondary)]">
+        A first-class, versioned REST API and an MCP server for Claude, Claude Code, Cursor, n8n,
+        and Make. Authenticate with a single <code class="text-[var(--color-brand)]"
+          >omnipost-api-key</code
+        >
+        header.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        {
+          tools.map((t) => (
+            <span class="rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-subtle)] px-3 py-1 font-mono text-[11px] text-[var(--color-fg-secondary)]">
+              {t}
+            </span>
+          ))
+        }
+      </div>
+      <a href="/api-docs" class="text-sm font-medium text-[var(--color-brand)] hover:underline">
+        Read the API docs →
+      </a>
+    </div>
+
+    <Reveal client:visible>
+      <pre
+        class="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-base)] p-5 font-mono text-xs leading-relaxed text-[var(--color-fg-secondary)]"><code>{code}</code></pre>
+    </Reveal>
+  </div>
+</section>
