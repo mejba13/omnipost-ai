@@ -2,3 +2,278 @@
 
 @source "../../../../packages/ui/src/**/*.{ts,tsx}";
 @source "./**/*.{ts,tsx}";
+
+/*
+ * OmniPost ADMIN atmosphere — the warm "operator" brand from the marketing
+ * site (apps/web), ported so the internal dashboard reads as one continuous
+ * product. Scoped to apps/admin only: these :root overrides + utility
+ * redefinitions repaint the §13 blue→violet tokens to the pink→orange glow.
+ * Unlayered rules beat Tailwind's layered @utility output, so they win.
+ */
+
+:root {
+  /* Warm brand overrides (win over §13 tokens via later cascade). */
+  --color-brand: #ff3d8b; /* hot pink — primary accent */
+  --color-brand-secondary: #c13cff; /* magenta-violet */
+  --color-ring: var(--color-brand);
+  --accent: #ff4d9d; /* label / eyebrow accent */
+  --shadow-glow: 0 0 32px rgba(255, 61, 139, 0.42);
+  --shadow-card: 0 18px 48px -24px rgba(0, 0, 0, 0.7);
+
+  --bg-page: #0a0712; /* deep purple-black page base — matches marketing */
+
+  /* Glow channels for layered radial washes. `--glow-pink` is a deliberately
+     softer pink than the `--color-brand` accent (carried over from marketing). */
+  --glow-pink: 236, 72, 153;
+  --glow-magenta: 192, 60, 255;
+  --glow-amber: 255, 138, 61;
+
+  /* Warm surface tints layered on the cool §13 elevated navy. */
+  --surface-1: color-mix(in srgb, var(--color-elevated) 90%, var(--color-brand) 3%);
+  --surface-2: color-mix(in srgb, var(--color-subtle) 92%, var(--color-brand) 4%);
+  --hairline: color-mix(in srgb, var(--color-border) 80%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layered radial glows = the signature "signal radiating" stage. Painted on a
+   fixed, compositor-cached layer rather than `background-attachment: fixed`,
+   which re-rasterizes the gradients on every scroll frame. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1100px 640px at 88% -10%, rgba(var(--glow-magenta), 0.2), transparent 60%),
+    radial-gradient(820px 520px at 4% 0%, rgba(var(--glow-pink), 0.14), transparent 55%),
+    radial-gradient(1200px 820px at 50% 118%, rgba(var(--glow-magenta), 0.1), transparent 62%);
+}
+
+/* Warm gradients — repaint the shared brand utilities for admin. */
+.text-brand-gradient {
+  background-image: linear-gradient(100deg, #ff2d87 0%, #ff5e3a 52%, #ffb13c 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-secondary) 100%);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: rgba(var(--glow-pink), 0.4);
+  color: #fff;
+}
+
+/* ----------------------------------------------------------------------
+   Reusable admin primitives (mirrors apps/web's marketing utilities)
+   ---------------------------------------------------------------------- */
+
+/* Pill eyebrow with a glowing dot — section / status label. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-elevated) 70%, transparent);
+  padding: 0.3rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-secondary);
+}
+.eyebrow::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Monospace section/category kicker. */
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Bento card — faint top sheen, warm hover border + lift. */
+@utility bento {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  background: linear-gradient(180deg, var(--surface-1), var(--color-elevated));
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-standard) var(--ease-entrance),
+    box-shadow var(--duration-standard) var(--ease-entrance),
+    transform var(--duration-standard) var(--ease-entrance);
+}
+/* Hairline sheen across the top edge of every bento. */
+.bento::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent
+  );
+}
+.bento:hover {
+  border-color: color-mix(in srgb, var(--color-brand) 55%, var(--color-border));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--shadow-card),
+      0 0 0 1px color-mix(in srgb, var(--color-brand) 22%, transparent);
+  }
+}
+
+/* Numbered corner index for bento cards. */
+@utility corner-index {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+
+/* Quiet inset panel (rows / lists inside a bento). */
+@utility inset-panel {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--color-base) 40%, transparent);
+}
+
+/* ----------------------------------------------------------------------
+   Motion — CSS-only staggered entrance (honors reduced-motion globally
+   via the theme.css media query that flattens animation-duration).
+   ---------------------------------------------------------------------- */
+@keyframes admin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  opacity: 0;
+  animation: admin-rise var(--duration-hero) var(--ease-entrance) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Sidebar nav link — animated warm active rail. */
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-secondary);
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+.nav-link:hover {
+  color: var(--color-fg);
+  background: color-mix(in srgb, var(--color-subtle) 70%, transparent);
+}
+.nav-link[aria-current="page"] {
+  color: var(--color-fg);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-brand) 16%, transparent),
+    transparent 80%
+  );
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--color-brand), var(--color-brand-secondary));
+  transform: translateY(-50%);
+  transition: height 200ms var(--ease-entrance);
+}
+.nav-link[aria-current="page"]::before {
+  height: 1.4rem;
+}
+.nav-link .nav-icon {
+  color: var(--color-fg-muted);
+  transition: color 160ms ease;
+}
+.nav-link:hover .nav-icon,
+.nav-link[aria-current="page"] .nav-icon {
+  color: var(--color-brand);
+}
+
+/* Styled native <select> — chevron + warm focus. */
+.field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  padding-right: 2rem;
+}
+
+/* Custom scrollbar to match the dark surface. */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
+  background-clip: padding-box;
+}
