@@ -6,6 +6,7 @@ export * from "./surface";
 export * from "./list-panel";
 export * from "./brand-glow";
 export * from "./stat-card";
+export * from "./use-count-up";
 export * from "./target-status-pill";
 export * from "./select";
 export * from "./empty-state";
