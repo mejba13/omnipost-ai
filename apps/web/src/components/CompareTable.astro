@@ -1,0 +1,92 @@
+---
+/** Plan comparison matrix (mirrors PricingTable.tsx + PRD §15). */
+const plans = ["Starter", "Creator", "Agency"] as const;
+const popular = "Creator";
+
+type Cell = string | boolean;
+interface Row {
+  label: string;
+  values: [Cell, Cell, Cell];
+}
+
+const rows: Row[] = [
+  { label: "Connected accounts", values: ["20", "40", "Unlimited*"] },
+  { label: "AI credits / month", values: ["1,250", "5,000", "28,000"] },
+  { label: "Unlimited AI writing", values: [true, true, true] },
+  { label: "Native publishing to 9+ platforms", values: [true, true, true] },
+  { label: "Scheduling + timezone calendar", values: [true, true, true] },
+  { label: "Public REST API + MCP server", values: [true, true, true] },
+  { label: "Processing speed", values: ["Standard", "Faster", "Dedicated"] },
+  { label: "Inspiration database", values: ["Standard", "Unlimited", "Unlimited"] },
+  { label: "Support", values: ["Email", "Priority", "Dedicated"] },
+];
+---
+
+<div class="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border)]">
+  <table class="w-full min-w-[40rem] border-collapse text-left">
+    <thead>
+      <tr class="border-b border-[var(--color-border)] bg-[var(--color-elevated)]">
+        <th class="px-5 py-4 text-sm font-medium text-[var(--color-fg-secondary)]">Feature</th>
+        {
+          plans.map((p) => (
+            <th class="px-5 py-4 text-center">
+              <span
+                class:list={[
+                  "font-display text-base font-semibold",
+                  p === popular ? "text-brand-gradient" : "text-[var(--color-fg)]",
+                ]}
+              >
+                {p}
+              </span>
+              {p === popular && (
+                <span class="ml-2 align-middle font-mono text-[10px] uppercase tracking-wide text-[var(--color-brand)]">
+                  ★
+                </span>
+              )}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="border-b border-[var(--color-border)] last:border-0">
+            <td class="px-5 py-3.5 text-sm text-[var(--color-fg-secondary)]">{row.label}</td>
+            {row.values.map((v) => (
+              <td class="px-5 py-3.5 text-center">
+                {typeof v === "boolean" ? (
+                  v ? (
+                    <span class="inline-flex" aria-label="Included">
+                      <svg
+                        class="size-4 text-[var(--color-success)]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" />
+                      </svg>
+                    </span>
+                  ) : (
+                    <span class="text-[var(--color-fg-muted)]" aria-label="Not included">
+                      —
+                    </span>
+                  )
+                ) : (
+                  <span class="text-sm text-[var(--color-fg)]">{v}</span>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p class="mt-3 text-center text-xs text-[var(--color-fg-muted)]">
+  * Fair-use limits apply. 1 credit ≈ 1 image; writing is always unlimited.
+</p>

@@ -1,0 +1,55 @@
+---
+import Reveal from "./Reveal.tsx";
+
+/**
+ * Standardized inner-page header (Features / Pricing / About / API / Blog /
+ * legal). Default slot is the H1 content (so callers can drop gradient spans);
+ * `actions` slot holds CTAs. Keeps one typographic hierarchy across pages.
+ */
+interface Props {
+  eyebrow?: string;
+  subtitle?: string;
+  align?: "center" | "left";
+}
+
+const { eyebrow, subtitle, align = "center" } = Astro.props;
+const centered = align === "center";
+const hasActions = Astro.slots.has("actions");
+---
+
+<header class="relative overflow-hidden">
+  <!-- ambient brand glow behind every page header -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10"
+    style="background:
+      radial-gradient(680px 320px at 50% -40%, rgba(255,61,139,0.16), transparent 70%),
+      radial-gradient(520px 280px at 82% -10%, rgba(192,60,255,0.12), transparent 65%);"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="mx-auto max-w-4xl px-6 pb-12 pt-20 md:pb-16 md:pt-28">
+    <Reveal client:visible>
+      <div class={`flex flex-col gap-5 ${centered ? "items-center text-center" : "items-start text-left"}`}>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1
+          class="font-display text-[2.6rem] font-bold leading-[1.04] sm:text-6xl lg:text-[4rem]"
+        >
+          <slot />
+        </h1>
+        {
+          subtitle && (
+            <p class={`lead ${centered ? "mx-auto max-w-2xl" : "max-w-2xl"}`}>{subtitle}</p>
+          )
+        }
+        {
+          hasActions && (
+            <div class={`mt-2 flex flex-wrap items-center gap-3 ${centered ? "justify-center" : ""}`}>
+              <slot name="actions" />
+            </div>
+          )
+        }
+      </div>
+    </Reveal>
+  </div>
+</header>

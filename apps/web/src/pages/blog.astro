@@ -1,32 +1,124 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaSection from "../components/CtaSection.astro";
+import Reveal from "../components/Reveal.tsx";
+import { formatDate, readingTime } from "../lib/post";
 
-// Placeholder index — wire to a content collection / CMS post-launch.
-const posts = [
-  { title: "Why we built OmniPost agent-first", date: "Coming soon", slug: "#" },
-  { title: "Scheduling doesn't hurt your reach", date: "Coming soon", slug: "#" },
-  { title: "The publishing reliability layer", date: "Coming soon", slug: "#" },
-];
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const [featured, ...rest] = posts;
 ---
 
-<Base title="OmniPost — Blog">
-  <section class="mx-auto max-w-3xl px-6 py-20">
-    <h1 class="font-display text-5xl font-bold text-[var(--color-fg)]">Blog</h1>
-    <p class="mt-3 text-[var(--color-fg-secondary)]">
-      Operator notes on content, automation, and distribution.
-    </p>
-    <div class="mt-10 flex flex-col divide-y divide-[var(--color-border)]">
-      {
-        posts.map((p) => (
-          <a
-            href={p.slug}
-            class="flex items-center justify-between py-4 transition-colors hover:text-[var(--color-fg)]"
-          >
-            <span class="text-lg text-[var(--color-fg)]">{p.title}</span>
-            <span class="font-mono text-xs text-[var(--color-fg-muted)]">{p.date}</span>
+<Base
+  title="OmniPost — Blog"
+  description="Operator notes on content, automation, and distribution from the OmniPost team."
+>
+  <PageHero
+    eyebrow="Blog"
+    subtitle="Operator notes on content, automation, and distribution — from the team building the agent-first content engine."
+  >
+    The <span class="text-brand-gradient">operator's</span> notebook.
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-6 pb-24">
+    {
+      featured && (
+        <Reveal client:visible>
+          <a href={`/blog/${featured.id}`} class="featured bento group block overflow-hidden">
+            <div class="grid gap-0 lg:grid-cols-[1.2fr_1fr]">
+              <div class="flex flex-col gap-4 p-8 md:p-10">
+                <div class="flex items-center gap-3">
+                  <span class="chip">{featured.data.tag}</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+                    Featured
+                  </span>
+                </div>
+                <h2 class="font-display text-3xl font-bold leading-tight text-[var(--color-fg)] sm:text-4xl">
+                  {featured.data.title}
+                </h2>
+                <p class="text-[var(--color-fg-secondary)]">{featured.data.description}</p>
+                <div class="mt-2 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+                  <span>{formatDate(featured.data.date)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{readingTime(featured.body)}</span>
+                </div>
+                <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-brand)]">
+                  Read article
+                  <span class="arrow transition-transform" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+              </div>
+              <div
+                class="hidden lg:block"
+                style="background:
+                  radial-gradient(420px 320px at 70% 30%, rgba(255,61,139,0.22), transparent 65%),
+                  radial-gradient(360px 300px at 100% 100%, rgba(192,60,255,0.18), transparent 60%),
+                  var(--color-base);"
+                aria-hidden="true"
+              />
+            </div>
           </a>
-        ))
-      }
-    </div>
+        </Reveal>
+      )
+    }
+
+    {
+      rest.length > 0 && (
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {rest.map((post, i) => (
+            <Reveal client:visible delay={i * 0.06}>
+              <a href={`/blog/${post.id}`} class="postcard bento group flex h-full flex-col gap-3 p-7">
+                <div class="flex items-center gap-3">
+                  <span class="chip">{post.data.tag}</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+                    {readingTime(post.body)}
+                  </span>
+                </div>
+                <h3 class="font-display text-xl font-semibold leading-snug text-[var(--color-fg)]">
+                  {post.data.title}
+                </h3>
+                <p class="text-sm leading-relaxed text-[var(--color-fg-secondary)]">
+                  {post.data.description}
+                </p>
+                <span class="mt-auto pt-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+                  {formatDate(post.data.date)}
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      )
+    }
   </section>
+
+  <CtaSection />
 </Base>
+
+<style>
+  .featured,
+  .postcard {
+    transition:
+      border-color var(--duration-standard) var(--ease-entrance),
+      transform var(--duration-standard) var(--ease-entrance);
+  }
+  @media (hover: hover) {
+    .featured:hover,
+    .postcard:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
+    }
+    .group:hover .arrow {
+      transform: translateX(3px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .featured,
+    .postcard {
+      transition: none;
+    }
+  }
+</style>

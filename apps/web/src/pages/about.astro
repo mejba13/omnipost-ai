@@ -1,33 +1,127 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import Founder from "../components/Founder.astro";
 import CtaSection from "../components/CtaSection.astro";
+import Reveal from "../components/Reveal.tsx";
+
+const hardProblems = [
+  { label: "OAuth & token refresh", body: "Encrypted-at-rest credentials, refreshed before they expire — across every platform." },
+  { label: "Per-platform rate limits", body: "Back-pressure and circuit breakers so one platform's limits never sink the rest." },
+  { label: "Media normalization", body: "Aspect ratios, durations, and thread semantics translated per platform spec." },
+  { label: "Retries & idempotency", body: "Exponential backoff with a dedupe key — a retried job never double-posts." },
+];
+
+const principles = [
+  {
+    title: "Agent-first, not agent-later",
+    body: "Every internal feature is designed to be driven equally by a human dashboard and an external agent. The API and MCP server are the product, not an afterthought.",
+  },
+  {
+    title: "Reliability is the moat",
+    body: "Anyone can call an LLM. The defensible work is publishing that actually lands — so we obsess over a ≥99% success rate.",
+  },
+  {
+    title: "Honest, simple pricing",
+    body: "Writing is unlimited. Credits meter only expensive generation. No per-post fees, no clawbacks, cancel anytime.",
+  },
+  {
+    title: "Built by an operator",
+    body: "Made by someone who needed it — drowning in tabs, with no team. Every decision is filtered through the solo operator's day.",
+  },
+];
 ---
 
-<Base title="OmniPost — About">
-  <section class="mx-auto max-w-3xl px-6 py-20">
-    <h1 class="font-display text-5xl font-bold text-[var(--color-fg)]">
-      The distribution layer for the AI-agent era.
-    </h1>
-    <div class="mt-8 flex flex-col gap-4 text-lg text-[var(--color-fg-secondary)]">
+<Base
+  title="OmniPost — About"
+  description="OmniPost is the agent-first distribution layer for the AI era: durable multi-platform publishing behind a first-class API and MCP server."
+>
+  <PageHero
+    eyebrow="About"
+    subtitle="Solopreneurs and small teams have to be everywhere to grow — but the workflow is fragmented and expensive. We consolidate it into one platform, built for the agent era."
+  >
+    The distribution layer for the <span class="text-brand-gradient">AI-agent era</span>.
+  </PageHero>
+
+  <Section width="narrow" align="left">
+    <div class="flex flex-col gap-5 text-lg leading-relaxed text-[var(--color-fg-secondary)]">
       <p>
-        Solopreneurs and small teams have to be everywhere to grow — but the workflow is fragmented
-        and expensive. OmniPost consolidates the tools you'd normally duct-tape together into one
-        platform.
+        Growing an audience means showing up everywhere — but the workflow is a mess of six
+        subscriptions, manual reformatting, and brittle schedulers. OmniPost consolidates the tools
+        you'd normally duct-tape together into one coherent platform: generation, repurposing,
+        visuals, scheduling, and publishing.
       </p>
       <p>
-        The hard, defensible work is publishing reliability: multi-platform OAuth, token refresh,
-        rate limits, media specs, retries. We build that as a durable, queue-based engine and put a
-        first-class API and MCP server in front of it — so a human dashboard and an external agent
-        can drive the same system.
-      </p>
-      <p>
-        OmniPost is built by <a
-          href="https://mejba.me"
-          class="text-[var(--color-brand)] hover:underline">Engr. Mejba Ahmed</a
-        >
-        — software engineer, AI developer, and cloud DevOps engineer.
+        We're built <span class="text-[var(--color-fg)]">agent-first</span>. A first-class REST API
+        and an MCP server sit in front of the same engine the dashboard uses — so a human and an AI
+        agent can drive distribution through one system, with one mental model.
       </p>
     </div>
-  </section>
+  </Section>
+
+  <Section
+    eyebrow="The moat"
+    subheading="Anyone can generate text. The hard, defensible work is publishing that actually lands — so that's where we go deep."
+    align="center"
+    tone="elevated"
+  >
+    <Fragment slot="heading">
+      <span class="text-[var(--color-fg)]">Publishing reliability is</span>
+      <span class="text-brand-gradient">the product.</span>
+    </Fragment>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        hardProblems.map((h, i) => (
+          <Reveal client:visible delay={i * 0.05}>
+            <article class="bento flex h-full flex-col gap-2 p-6">
+              <div class="flex items-center gap-2.5">
+                <span class="size-2 rounded-full bg-brand-gradient" aria-hidden="true" />
+                <p class="kicker">{h.label}</p>
+              </div>
+              <p class="text-sm leading-relaxed text-[var(--color-fg-secondary)]">{h.body}</p>
+            </article>
+          </Reveal>
+        ))
+      }
+    </div>
+
+    <Reveal client:visible>
+      <div
+        class="mt-6 flex flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-base)]/40 px-6 py-10 text-center"
+      >
+        <p class="font-display text-5xl font-bold text-brand-gradient sm:text-6xl">≥ 99%</p>
+        <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+          Publish success rate · idempotent + retried
+        </p>
+      </div>
+    </Reveal>
+  </Section>
+
+  <Founder />
+
+  <Section eyebrow="What we believe" align="center">
+    <Fragment slot="heading">
+      <span class="text-[var(--color-fg)]">How we</span>
+      <span class="text-brand-gradient">operate.</span>
+    </Fragment>
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        principles.map((p, i) => (
+          <Reveal client:visible delay={i * 0.05}>
+            <article class="bento flex h-full flex-col gap-3 p-7">
+              <span class="font-mono text-xs text-[var(--color-fg-muted)]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="font-display text-xl font-semibold text-[var(--color-fg)]">{p.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--color-fg-secondary)]">{p.body}</p>
+            </article>
+          </Reveal>
+        ))
+      }
+    </div>
+  </Section>
+
   <CtaSection />
 </Base>

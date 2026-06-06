@@ -1,18 +1,84 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
 import PricingTable from "../components/PricingTable.tsx";
+import CompareTable from "../components/CompareTable.astro";
 import Faq from "../components/Faq.astro";
+import CtaSection from "../components/CtaSection.astro";
+import Reveal from "../components/Reveal.tsx";
+
+const meters = [
+  {
+    metered: false,
+    title: "Writing is unlimited",
+    body: "Generate, rewrite, and repurpose copy as much as you want. Text is never metered — on any plan.",
+  },
+  {
+    metered: true,
+    title: "Credits meter generation",
+    body: "Only expensive generation draws credits: images, faceless video, and AI voice. 1 credit ≈ 1 image.",
+  },
+  {
+    metered: false,
+    title: "No per-post fees",
+    body: "Publish to all 9+ platforms as often as you like. No scheduler tax, no per-channel charge.",
+  },
+];
 ---
 
-<Base title="OmniPost — Pricing">
-  <section class="mx-auto max-w-6xl px-6 pb-12 pt-20">
-    <div class="mb-12 flex flex-col gap-3 text-center">
-      <h1 class="font-display text-5xl font-bold text-[var(--color-fg)]">Simple, honest pricing</h1>
-      <p class="mx-auto max-w-2xl text-[var(--color-fg-secondary)]">
-        Writing is unlimited. Credits only meter expensive generation (image, video, voice).
-      </p>
-    </div>
+<Base
+  title="OmniPost — Pricing"
+  description="Simple, honest pricing. Writing is unlimited; credits only meter image, video, and voice generation. 7-day free trial on every plan."
+>
+  <PageHero
+    eyebrow="Pricing"
+    subtitle="Writing is unlimited. Credits only meter expensive generation — image, video, and voice. Start with a free week on any plan."
+  >
+    Simple, <span class="text-brand-gradient">honest</span> pricing.
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-6 pb-8">
     <PricingTable client:visible />
   </section>
+
+  <Section eyebrow="How billing works" align="center">
+    <Fragment slot="heading">
+      <span class="text-[var(--color-fg)]">Pay for pixels,</span>
+      <span class="text-brand-gradient">not paragraphs.</span>
+    </Fragment>
+    <div class="grid gap-5 md:grid-cols-3">
+      {
+        meters.map((m, i) => (
+          <Reveal client:visible delay={i * 0.06}>
+            <article class="bento flex h-full flex-col gap-3 p-6">
+              <span
+                class:list={[
+                  "inline-flex w-fit items-center gap-2 rounded-[var(--radius-pill)] border px-3 py-1 font-mono text-[10px] uppercase tracking-wide",
+                  m.metered
+                    ? "border-[var(--color-warning)]/40 text-[var(--color-warning)]"
+                    : "border-[var(--color-success)]/40 text-[var(--color-success)]",
+                ]}
+              >
+                {m.metered ? "Metered" : "Unlimited"}
+              </span>
+              <h3 class="font-display text-lg font-semibold text-[var(--color-fg)]">{m.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--color-fg-secondary)]">{m.body}</p>
+            </article>
+          </Reveal>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section eyebrow="Compare plans" align="center" tone="elevated">
+    <Fragment slot="heading">
+      <span class="text-[var(--color-fg)]">Everything in</span>
+      <span class="text-brand-gradient">every plan.</span>
+    </Fragment>
+    <CompareTable />
+  </Section>
+
   <Faq />
+  <CtaSection />
 </Base>

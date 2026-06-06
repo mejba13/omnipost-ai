@@ -1,0 +1,73 @@
+---
+import Reveal from "./Reveal.tsx";
+
+/** Numbered "how it works" sequence with a connecting gradient spine. */
+interface Step {
+  title: string;
+  body: string;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="grid gap-5 md:grid-cols-3">
+  {
+    steps.map((s, i) => (
+      <Reveal client:visible delay={i * 0.08}>
+        <li class="step bento flex h-full flex-col gap-3 p-6">
+          <div class="flex items-center gap-3">
+            <span class="step-num">{String(i + 1).padStart(2, "0")}</span>
+            {i < steps.length - 1 && <span class="step-line" aria-hidden="true" />}
+          </div>
+          <h3 class="font-display text-lg font-semibold text-[var(--color-fg)]">{s.title}</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-fg-secondary)]">{s.body}</p>
+        </li>
+      </Reveal>
+    ))
+  }
+</ol>
+
+<style>
+  .step-num {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 30%, var(--color-border));
+    background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .step-line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-brand) 55%, transparent),
+      transparent
+    );
+  }
+  .step {
+    transition:
+      border-color var(--duration-standard) var(--ease-entrance),
+      transform var(--duration-standard) var(--ease-entrance);
+  }
+  @media (hover: hover) {
+    .step:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-border));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step {
+      transition: none;
+    }
+  }
+</style>

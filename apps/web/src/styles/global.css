@@ -22,6 +22,16 @@
   --glow-pink: 236, 72, 153;
   --glow-magenta: 192, 60, 255;
   --glow-amber: 255, 138, 61;
+
+  /* One canonical glow recipe — components reference these instead of
+     re-deriving ad-hoc rgba shadow values. */
+  --glow-brand: 0 22px 60px -28px rgba(255, 61, 139, 0.5);
+  --glow-brand-soft: 0 0 28px -6px rgba(255, 61, 139, 0.45);
+
+  /* Marketing-scoped text ramp — slightly lifted for premium contrast on the
+     near-black purple base (all clear WCAG AA at body sizes). */
+  --ink-secondary: #b6bdcc;
+  --ink-muted: #8b93a7;
 }
 
 html {
@@ -133,6 +143,95 @@ h3 {
 }
 
 ::selection {
-  background: rgba(var(--glow-violet), 0.35);
+  background: rgba(var(--glow-magenta), 0.4);
   color: #fff;
+}
+
+/* ---- additional marketing primitives (redesign) ---- */
+
+/* Larger lead paragraph under page/section headings. */
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+@media (min-width: 640px) {
+  .lead {
+    font-size: 1.25rem;
+  }
+}
+
+/* Monospace pill chip — platform tags, tokens, labels. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-subtle) 70%, transparent);
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--color-fg-secondary);
+  transition:
+    border-color var(--duration-standard) var(--ease-entrance),
+    color var(--duration-standard) var(--ease-entrance);
+}
+.chip:hover {
+  border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-border));
+  color: var(--color-fg);
+}
+
+/* Secondary / ghost button matched to the gradient CTA height. */
+@utility btn-secondary {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-elevated) 60%, transparent);
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  transition:
+    background var(--duration-standard) var(--ease-entrance),
+    border-color var(--duration-standard) var(--ease-entrance),
+    transform var(--duration-micro) var(--ease-entrance);
+}
+.btn-secondary:hover {
+  background: var(--color-subtle);
+  border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-secondary:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Gradient hairline divider — section separator that echoes the brand. */
+.gradient-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 61, 139, 0.5),
+    rgba(192, 60, 255, 0.5),
+    transparent
+  );
+}
+
+/* Standard inner-page section vertical rhythm. */
+@utility section-y {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@media (min-width: 768px) {
+  .section-y {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
 }

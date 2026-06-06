@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Prose from "../components/Prose.astro";
+
+const updated = "June 1, 2026";
+---
+
+<Base
+  title="OmniPost — Privacy Policy"
+  description="How OmniPost collects, uses, and protects your data."
+>
+  <PageHero eyebrow={`Last updated · ${updated}`}>
+    Privacy <span class="text-brand-gradient">Policy</span>.
+  </PageHero>
+
+  <div class="mx-auto max-w-3xl px-6 pb-24">
+    <div
+      class="mb-10 rounded-[var(--radius-md)] border border-[var(--color-warning)]/30 bg-[var(--color-warning)]/5 px-5 py-4 text-sm text-[var(--color-fg-secondary)]"
+    >
+      <strong class="text-[var(--color-fg)]">Template notice.</strong> This is a plain-language
+      starting point and not legal advice. Have it reviewed by counsel before launch.
+    </div>
+
+    <Prose>
+      <p>
+        OmniPost ("we", "us") provides AI-native content automation. This policy explains what we
+        collect, why, and the choices you have. By using OmniPost you agree to the practices
+        described here.
+      </p>
+
+      <h2 id="data-we-collect">Information we collect</h2>
+      <ul>
+        <li>
+          <strong>Account data</strong> — your name, email, and authentication details, managed
+          through our self-hosted auth system.
+        </li>
+        <li>
+          <strong>Connected accounts</strong> — OAuth tokens for the platforms you connect, stored
+          encrypted at rest and used only to publish on your behalf.
+        </li>
+        <li>
+          <strong>Content</strong> — the topics, drafts, media, and posts you create or schedule.
+        </li>
+        <li>
+          <strong>Usage & billing</strong> — product analytics and the subscription / credit data
+          needed to operate your plan.
+        </li>
+      </ul>
+
+      <h2 id="how-we-use">How we use your information</h2>
+      <ul>
+        <li>To generate, schedule, and publish your content across connected platforms.</li>
+        <li>To operate, secure, and improve the service.</li>
+        <li>To process payments and meter generation credits.</li>
+        <li>To communicate with you about your account and the product.</li>
+      </ul>
+
+      <h2 id="ai-processing">AI processing</h2>
+      <p>
+        Generation runs through trusted model providers (e.g. OpenAI and Anthropic). We send the
+        minimum content necessary to fulfil your request. We do not sell your content, and we do not
+        use it to train third-party foundation models.
+      </p>
+
+      <h2 id="storage-security">Storage & security</h2>
+      <p>
+        OAuth tokens are encrypted at rest and API keys are stored hashed — never in plaintext. We
+        apply least-privilege access and industry-standard safeguards. No method of transmission or
+        storage is perfectly secure, but we work to protect your data accordingly.
+      </p>
+
+      <h2 id="your-rights">Your rights</h2>
+      <p>
+        You can access, export, or delete your data, and disconnect any platform at any time.
+        Depending on your region, additional rights (such as GDPR or CCPA requests) may apply.
+        Contact us to exercise them.
+      </p>
+
+      <h2 id="retention">Data retention</h2>
+      <p>
+        We keep your data for as long as your account is active or as needed to provide the service.
+        When you delete your account, we remove or anonymize your personal data, subject to legal
+        and operational requirements.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Questions about this policy? Reach us at <a href="mailto:privacy@omnipost.io"
+          >privacy@omnipost.io</a
+        >.
+      </p>
+    </Prose>
+  </div>
+</Base>

@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Prose from "../components/Prose.astro";
+
+const updated = "June 1, 2026";
+---
+
+<Base
+  title="OmniPost — Terms of Service"
+  description="The terms that govern your use of OmniPost."
+>
+  <PageHero eyebrow={`Last updated · ${updated}`}>
+    Terms of <span class="text-brand-gradient">Service</span>.
+  </PageHero>
+
+  <div class="mx-auto max-w-3xl px-6 pb-24">
+    <div
+      class="mb-10 rounded-[var(--radius-md)] border border-[var(--color-warning)]/30 bg-[var(--color-warning)]/5 px-5 py-4 text-sm text-[var(--color-fg-secondary)]"
+    >
+      <strong class="text-[var(--color-fg)]">Template notice.</strong> This is a plain-language
+      starting point and not legal advice. Have it reviewed by counsel before launch.
+    </div>
+
+    <Prose>
+      <p>
+        These Terms govern your access to and use of OmniPost. By creating an account or using the
+        service, you agree to them. If you don't agree, don't use OmniPost.
+      </p>
+
+      <h2 id="the-service">The service</h2>
+      <p>
+        OmniPost lets you generate, schedule, and publish content across connected platforms,
+        through a dashboard and a first-class API / MCP server. We may update or improve features
+        over time.
+      </p>
+
+      <h2 id="your-account">Your account</h2>
+      <ul>
+        <li>You're responsible for safeguarding your credentials and API keys.</li>
+        <li>You must be authorized to publish to any platform account you connect.</li>
+        <li>You're responsible for activity that happens under your account.</li>
+      </ul>
+
+      <h2 id="acceptable-use">Acceptable use</h2>
+      <p>You agree not to use OmniPost to:</p>
+      <ul>
+        <li>Break the law or any connected platform's terms.</li>
+        <li>Publish spam, malware, or infringing or harmful content.</li>
+        <li>Abuse, reverse-engineer, or disrupt the service or its rate limits.</li>
+      </ul>
+
+      <h2 id="content-ownership">Your content</h2>
+      <p>
+        You own the content you create. You grant us the limited rights needed to operate the
+        service — to process, store, and publish your content on your behalf to the platforms you
+        choose.
+      </p>
+
+      <h2 id="billing">Billing & credits</h2>
+      <p>
+        Paid plans are billed on a recurring basis. Writing is unlimited; credits meter expensive
+        generation (image, video, voice). The 7-day free trial includes all features except the
+        API. You can cancel anytime; access continues through the end of your billing period.
+      </p>
+
+      <h2 id="availability">Availability</h2>
+      <p>
+        We target high reliability, including a <strong>≥99% publish success rate</strong>, but the
+        service is provided "as is" without warranties. Connected platforms are outside our control
+        and may change or restrict their APIs.
+      </p>
+
+      <h2 id="liability">Limitation of liability</h2>
+      <p>
+        To the maximum extent permitted by law, OmniPost is not liable for indirect, incidental, or
+        consequential damages, or for lost profits or content arising from your use of the service.
+      </p>
+
+      <h2 id="termination">Termination</h2>
+      <p>
+        You may stop using OmniPost at any time. We may suspend or terminate accounts that violate
+        these Terms. On termination, your right to use the service ends.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Questions about these Terms? Reach us at <a href="mailto:legal@omnipost.io"
+          >legal@omnipost.io</a
+        >.
+      </p>
+    </Prose>
+  </div>
+</Base>

@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import Prose from "../../components/Prose.astro";
+import CtaSection from "../../components/CtaSection.astro";
+import { formatDate, readingTime } from "../../lib/post";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, author, tag } = post.data;
+---
+
+<Base title={`${title} — OmniPost`} description={description}>
+  <article class="relative">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72"
+      style="background: radial-gradient(620px 300px at 50% -30%, rgba(255,61,139,0.14), transparent 70%);"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="mx-auto max-w-3xl px-6 pt-16 md:pt-24">
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-fg)]"
+      >
+        <span aria-hidden="true">←</span> All articles
+      </a>
+
+      <div class="mt-6 flex items-center gap-3">
+        <span class="chip">{tag}</span>
+        <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+          {readingTime(post.body)}
+        </span>
+      </div>
+
+      <h1
+        class="mt-5 font-display text-4xl font-bold leading-[1.08] text-[var(--color-fg)] sm:text-5xl"
+      >
+        {title}
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-[var(--color-fg-secondary)]">{description}</p>
+
+      <div class="mt-6 flex items-center gap-3 border-b border-[var(--color-border)] pb-8">
+        <span
+          class="flex size-9 items-center justify-center rounded-full bg-brand-gradient font-display text-sm font-semibold text-white"
+          aria-hidden="true"
+        >
+          {author.charAt(0)}
+        </span>
+        <div class="text-sm">
+          <p class="text-[var(--color-fg)]">{author}</p>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+            {formatDate(date)}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+  </article>
+
+  <CtaSection />
+</Base>
