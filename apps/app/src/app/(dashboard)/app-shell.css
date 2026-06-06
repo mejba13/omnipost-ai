@@ -1,25 +1,46 @@
 /*
- * Customer dashboard shell — warm OmniPost brand (pink→orange), aligned with
- * the marketing site + auth pages. Scoped under `.app-shell` so the shared
- * design tokens and the admin app keep PRD §13 blue→violet untouched.
+ * Customer dashboard design system — warm OmniPost "operator" brand
+ * (pink → magenta on a deep purple-black stage), aligned with the marketing
+ * site (omnipost.io) and auth pages. Everything is scoped under `.app-shell`
+ * so the shared §13 blue→violet tokens and the admin app stay untouched.
+ *
+ * Layout: a left sidebar (240px) + a slim glass topbar over a wide content
+ * canvas. Primitives below (panel / metric / kicker / skeleton / toast /
+ * reveal) are the standardized building blocks every page composes from.
  */
 
 .app-shell {
+  /* Warm brand overrides (win over §13 tokens via later cascade). */
   --color-brand: #ff3d8b;
   --color-brand-secondary: #c13cff;
   --color-ring: #ff3d8b;
   --accent: #ff4d9d;
   --shadow-glow: 0 0 28px rgba(255, 61, 139, 0.35);
+  --sidebar-w: 240px;
+
+  --glow-pink: 255, 45, 135;
+  --glow-magenta: 192, 60, 255;
+
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  /* faint brand glow anchored to the top — atmosphere without noise */
-  background:
-    radial-gradient(900px 360px at 88% -120px, rgba(192, 60, 255, 0.12), transparent 60%),
-    radial-gradient(700px 320px at 0% -140px, rgba(255, 45, 135, 0.1), transparent 58%),
-    var(--color-base);
+  color: var(--color-fg);
+  background-color: #0a0712;
+  /* Layered radial glows = a calm "signal radiating" stage (lighter than
+     marketing so dense dashboard content stays readable). */
+  background-image:
+    radial-gradient(900px 460px at 100% -10%, rgba(var(--glow-magenta), 0.14), transparent 60%),
+    radial-gradient(760px 420px at -5% -8%, rgba(var(--glow-pink), 0.1), transparent 58%),
+    radial-gradient(1200px 700px at 50% 118%, rgba(var(--glow-magenta), 0.07), transparent 60%);
+  background-attachment: fixed;
 }
 
+@media (min-width: 1024px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+}
+
+/* Repaint brand gradients for the dashboard (unlayered → beat @utility output). */
 .app-shell .text-brand-gradient {
   background-image: linear-gradient(100deg, #ff2d87 0%, #ff5e3a 52%, #ffb13c 100%);
   background-clip: text;
@@ -30,48 +51,219 @@
   background-image: linear-gradient(135deg, #ff3d8b 0%, #c13cff 100%);
 }
 
-/* sticky glass header */
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
-  background: color-mix(in srgb, var(--color-base) 72%, transparent);
-  backdrop-filter: blur(16px) saturate(140%);
+/* ============================ SIDEBAR ============================ */
+
+.ds-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 0.85rem;
+  border-right: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  background: color-mix(in srgb, #0a0712 82%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  /* off-canvas on mobile */
+  transform: translateX(-100%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ds-sidebar[data-open="true"] {
+  transform: translateX(0);
+}
+@media (min-width: 1024px) {
+  .ds-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: none;
+  }
 }
 
-/* nav link */
-.app-nav-link {
+/* dim scrim behind the mobile drawer */
+.ds-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(5, 3, 10, 0.6);
+  backdrop-filter: blur(2px);
+  animation: ds-fade 0.2s ease both;
+}
+@media (min-width: 1024px) {
+  .ds-scrim {
+    display: none;
+  }
+}
+
+.ds-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.55rem 0.9rem;
+}
+.ds-brand span {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-fg);
+}
+
+.ds-nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.ds-nav-label {
+  padding: 0.5rem 0.65rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+}
+
+.ds-nav-item {
   position: relative;
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.7rem;
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-fg-secondary);
   transition:
-    color 150ms ease,
-    background 150ms ease;
+    color 0.15s ease,
+    background 0.15s ease;
 }
-.app-nav-link:hover {
+.ds-nav-item svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+.ds-nav-item:hover {
   color: var(--color-fg);
-  background: color-mix(in srgb, var(--color-subtle) 70%, transparent);
+  background: color-mix(in srgb, var(--color-subtle) 60%, transparent);
 }
-.app-nav-link[aria-current="page"] {
+.ds-nav-item[aria-current="page"] {
   color: var(--color-fg);
-  background: var(--color-subtle);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--color-brand) 16%, transparent),
+    color-mix(in srgb, var(--color-elevated) 70%, transparent)
+  );
 }
-.app-nav-link[aria-current="page"]::after {
+.ds-nav-item[aria-current="page"] svg {
+  opacity: 1;
+  color: var(--color-brand);
+}
+.ds-nav-item[aria-current="page"]::before {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: -1px;
-  width: 16px;
-  height: 2px;
-  border-radius: 2px;
-  transform: translateX(-50%);
-  background-image: linear-gradient(90deg, #ff3d8b, #c13cff);
+  left: -0.85rem;
+  top: 50%;
+  height: 1.4rem;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  transform: translateY(-50%);
+  background-image: linear-gradient(180deg, #ff3d8b, #c13cff);
 }
 
-/* credits pill */
+.ds-sidebar-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+.ds-foot-link {
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--color-fg-muted);
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+.ds-foot-link:hover {
+  color: var(--color-fg-secondary);
+  background: color-mix(in srgb, var(--color-subtle) 50%, transparent);
+}
+
+/* ============================ TOPBAR ============================ */
+
+.ds-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.ds-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  height: 4rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  background: color-mix(in srgb, #0a0712 68%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+@media (min-width: 640px) {
+  .ds-topbar {
+    padding: 0 1.75rem;
+  }
+}
+
+.ds-topbar-context {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.ds-topbar-context .kick {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ds-topbar-context .title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+/* icon button (hamburger, etc.) */
+.ds-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg-secondary);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.ds-iconbtn:hover {
+  color: var(--color-fg);
+  border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-subtle) 50%, transparent);
+}
+
+/* credits pill + avatar (reused from the previous header) */
 .app-credits {
   display: inline-flex;
   align-items: center;
@@ -79,19 +271,17 @@
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   background: var(--color-elevated);
-  padding: 0.35rem 0.75rem;
+  padding: 0.4rem 0.8rem;
   font-size: 0.8rem;
   color: var(--color-fg-secondary);
   transition:
-    border-color 150ms ease,
-    transform 150ms ease;
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 .app-credits:hover {
   border-color: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
   transform: translateY(-1px);
 }
-
-/* avatar trigger */
 .app-avatar {
   display: inline-flex;
   align-items: center;
@@ -105,14 +295,229 @@
   font-size: 0.85rem;
   font-weight: 600;
   overflow: hidden;
-  transition: box-shadow 150ms ease;
+  transition: box-shadow 0.15s ease;
 }
 .app-avatar:hover {
   box-shadow: 0 0 0 4px rgba(255, 61, 139, 0.18);
 }
 
-/* dropdown / mobile menu animation */
-@keyframes app-pop {
+/* content canvas */
+.ds-content {
+  width: 100%;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 1.75rem 1rem 4rem;
+}
+@media (min-width: 640px) {
+  .ds-content {
+    padding: 2.25rem 1.75rem 5rem;
+  }
+}
+
+/* ============================ PRIMITIVES ============================ */
+
+/* Monospace section/category label. */
+.ds-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Page header block. */
+.ds-page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.1rem);
+  color: var(--color-fg);
+}
+
+/* Bento panel — faint top sheen, optional hover lift. */
+.ds-panel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-elevated) 92%, white 4%),
+    var(--color-elevated)
+  );
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.ds-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-brand) 45%, transparent),
+    transparent
+  );
+  opacity: 0.6;
+}
+.ds-panel--interactive {
+  transition:
+    border-color var(--duration-standard) var(--ease-entrance),
+    transform var(--duration-standard) var(--ease-entrance),
+    box-shadow var(--duration-standard) var(--ease-entrance);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-panel--interactive:hover {
+    transform: translateY(-3px);
+  }
+}
+.ds-panel--interactive:hover {
+  border-color: color-mix(in srgb, var(--color-brand) 55%, var(--color-border));
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px color-mix(in srgb, var(--color-brand) 18%, transparent);
+}
+
+/* Metric / stat. */
+.ds-metric-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1;
+  color: var(--color-fg);
+}
+
+/* Empty state. */
+.ds-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.ds-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  color: var(--color-brand);
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in srgb, var(--color-brand) 24%, transparent),
+    transparent 70%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-brand) 30%, var(--color-border));
+}
+
+/* Skeleton shimmer. */
+.ds-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-subtle) 70%, transparent);
+}
+.ds-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-fg) 7%, transparent),
+    transparent
+  );
+  animation: ds-shimmer 1.4s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton::after {
+    animation: none;
+  }
+}
+
+/* Segmented platform / filter chip toggle. */
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-subtle);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-fg-secondary);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+.ds-chip:hover {
+  color: var(--color-fg);
+  border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border));
+}
+.ds-chip[aria-pressed="true"] {
+  color: var(--color-fg);
+  border-color: color-mix(in srgb, var(--color-brand) 70%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 16%, var(--color-subtle));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand) 35%, transparent);
+}
+
+/* ============================ TOASTS ============================ */
+
+.ds-toast-region {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(22rem, calc(100vw - 2rem));
+}
+.ds-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-elevated) 96%, white 2%);
+  padding: 0.8rem 0.9rem;
+  box-shadow: var(--shadow-card);
+  animation: ds-toast-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ds-toast[data-variant="success"] {
+  border-color: color-mix(in srgb, var(--color-success) 45%, var(--color-border));
+}
+.ds-toast[data-variant="error"] {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, var(--color-border));
+}
+.ds-toast-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.ds-toast[data-variant="success"] .ds-toast-icon {
+  color: var(--color-success);
+}
+.ds-toast[data-variant="error"] .ds-toast-icon {
+  color: var(--color-danger);
+}
+.ds-toast[data-variant="info"] .ds-toast-icon {
+  color: var(--color-brand);
+}
+
+/* ============================ MOTION ============================ */
+
+/* dropdown / drawer pop */
+@keyframes ds-pop {
   from {
     opacity: 0;
     transform: translateY(-6px) scale(0.98);
@@ -123,11 +528,70 @@
   }
 }
 .app-pop {
-  animation: app-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ds-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: top right;
 }
+
+@keyframes ds-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ds-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes ds-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reveal-on-mount: staggered entrance for grids/sections. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s var(--ease-entrance),
+    transform 0.5s var(--ease-entrance);
+}
 @media (prefers-reduced-motion: reduce) {
-  .app-pop {
+  .app-pop,
+  .ds-toast,
+  .ds-scrim {
     animation: none;
   }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* slim brand scrollbars inside the shell */
+.app-shell *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.app-shell *::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--color-fg-muted) 55%, transparent);
+}
+.app-shell *::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-brand) 60%, transparent);
 }

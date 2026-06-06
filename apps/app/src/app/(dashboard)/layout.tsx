@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { getSession } from "@/lib/session";
-import { AppHeader } from "@/components/app-header";
-import { AppFooter } from "@/components/app-footer";
+import { AppShell } from "@/components/dashboard/app-shell";
 import "./app-shell.css";
 
 // Session-dependent shell — never statically prerendered.
@@ -15,11 +14,5 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     image: session?.user.image ?? null,
   };
 
-  return (
-    <div className="app-shell">
-      <AppHeader user={user} />
-      <main className="flex-1">{children}</main>
-      <AppFooter />
-    </div>
-  );
+  return <AppShell user={user}>{children}</AppShell>;
 }
