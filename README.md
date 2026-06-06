@@ -10,6 +10,11 @@ exposes a first-class REST API + MCP server so AI agents can drive distribution.
 The full product + technical spec (the internal PRD) is the source of truth; the **PRD §** references throughout this README point to it.
 
 ---
+<img width="3456" height="1938" alt="CleanShot 2026-06-06 at 10  05 34@2x" src="https://github.com/user-attachments/assets/2ba00f55-5d62-4ae7-9f42-562dffec4205" />
+<img width="3456" height="1924" alt="CleanShot 2026-06-06 at 10  00 15@2x" src="https://github.com/user-attachments/assets/dce86ebe-6097-4dbe-9383-152384b05e4d" />
+<img width="3456" height="1934" alt="CleanShot 2026-06-06 at 10  01 01@2x" src="https://github.com/user-attachments/assets/e7a759a9-b3ec-4c0a-bc1e-93d792655e54" />
+
+
 
 ## Architecture
 
